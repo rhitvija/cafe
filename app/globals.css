@@ -1,0 +1,499 @@
+/* ---------------------------------------------------------------------------
+   Chai & Co. theme
+   Bootstrap is imported in app/layout.js; this file themes it.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Palette */
+  --cafe-bg: #f5f1e8;
+  --cafe-navbar: #536044;
+  --cafe-text: #3b382f;
+  --cafe-button: #a8b58a;
+  --cafe-card: #ffffff;
+  --cafe-accent: #d9c9ad;
+
+  /* Derived shades */
+  --cafe-text-muted: #5f5a4c;
+  --cafe-button-hover: #97a67b;
+  --cafe-line: rgba(59, 56, 47, 0.12);
+  --cafe-shadow: 0 10px 30px rgba(59, 56, 47, 0.08);
+  --cafe-shadow-lg: 0 18px 40px rgba(59, 56, 47, 0.14);
+  --cafe-radius: 20px;
+
+  /* Typography */
+  --cafe-font-display: Georgia, "Iowan Old Style", "Palatino Linotype",
+    "Times New Roman", serif;
+  --cafe-font-body: system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cafe-bg);
+  color: var(--cafe-text);
+  font-family: var(--cafe-font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--cafe-accent);
+  color: var(--cafe-text);
+}
+
+/* ---------------------------------------------------------------------------
+   Navbar
+--------------------------------------------------------------------------- */
+
+.site-header {
+  padding: 0.85rem 0;
+  background-color: var(--cafe-navbar);
+  color: var(--cafe-bg);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.site-brand svg {
+  flex-shrink: 0;
+  color: var(--cafe-accent);
+}
+
+.site-brand-link {
+  margin: 0;
+  padding: 0;
+  color: var(--cafe-bg);
+  font-family: var(--cafe-font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.site-brand-link:hover,
+.site-brand-link:focus-visible {
+  color: var(--cafe-accent);
+}
+
+.site-nav {
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-nav .nav-link {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  color: rgba(245, 241, 232, 0.85);
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+  background-color: rgba(245, 241, 232, 0.14);
+  color: var(--cafe-bg);
+}
+
+.site-nav .nav-link.active {
+  background-color: var(--cafe-accent);
+  color: var(--cafe-navbar);
+}
+
+.site-toggler {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(245, 241, 232, 0.4);
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--cafe-bg);
+}
+
+.site-toggler:hover {
+  background-color: rgba(245, 241, 232, 0.14);
+  color: var(--cafe-bg);
+}
+
+.site-toggler:focus-visible {
+  outline: 2px solid var(--cafe-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Mobile drawer (Bootstrap turns it into inline nav from the `lg` breakpoint up) */
+.site-drawer {
+  --bs-drawer-bg: var(--cafe-navbar);
+  --bs-drawer-color: var(--cafe-bg);
+  --bs-drawer-border-color: transparent;
+  --bs-drawer-border-radius: 20px 0 0 20px;
+  --bs-drawer-box-shadow: var(--cafe-shadow-lg);
+  --bs-drawer-width: min(20rem, 86vw);
+  --bs-drawer-inset: 0px;
+}
+
+@media (max-width: 991.98px) {
+  .site-drawer-body {
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .site-nav {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .site-nav .nav-item,
+  .site-nav .nav-link {
+    width: 100%;
+  }
+
+  .site-nav .nav-link {
+    padding: 0.8rem 1.1rem;
+    border-radius: 14px;
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero
+--------------------------------------------------------------------------- */
+
+.hero {
+  padding: clamp(4rem, 9vw, 6.5rem) 1rem;
+  border-bottom: 1px solid var(--cafe-line);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.4), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(83, 96, 68, 0.14), transparent 45%),
+    linear-gradient(135deg, #e6d9c1 0%, var(--cafe-accent) 52%, #cdb893 100%);
+  color: var(--cafe-text);
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  margin-bottom: 1.15rem;
+  color: var(--cafe-text);
+  font-family: var(--cafe-font-display);
+  font-size: clamp(2.3rem, 4.6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.hero-text {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  color: rgba(59, 56, 47, 0.86);
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  line-height: 1.7;
+}
+
+.btn-cafe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border: 1px solid rgba(59, 56, 47, 0.22);
+  border-radius: 999px;
+  background-color: var(--cafe-button);
+  box-shadow: 0 8px 18px rgba(59, 56, 47, 0.16);
+  color: var(--cafe-text);
+  font-family: var(--cafe-font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn-cafe:hover {
+  background-color: var(--cafe-button-hover);
+  box-shadow: 0 12px 24px rgba(59, 56, 47, 0.2);
+  color: var(--cafe-text);
+  transform: translateY(-2px);
+}
+
+.btn-cafe:active {
+  transform: translateY(0);
+}
+
+.btn-cafe:focus-visible {
+  outline: 3px solid var(--cafe-navbar);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Sections
+--------------------------------------------------------------------------- */
+
+.section {
+  padding: clamp(3.25rem, 7vw, 5rem) 1rem;
+}
+
+.section-title {
+  margin-bottom: clamp(1.9rem, 4vw, 2.75rem);
+  color: var(--cafe-text);
+  font-family: var(--cafe-font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 3px;
+  margin: 0.8rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--cafe-button) 0 50%,
+    var(--cafe-accent) 50% 100%
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   Menu cards
+--------------------------------------------------------------------------- */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.menu-card {
+  height: 100%;
+  border: 1px solid rgba(217, 201, 173, 0.8);
+  border-radius: var(--cafe-radius);
+  background-color: var(--cafe-card);
+  box-shadow: var(--cafe-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-card:hover {
+  border-color: var(--cafe-accent);
+  box-shadow: var(--cafe-shadow-lg);
+  transform: translateY(-4px);
+}
+
+.menu-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 2rem 1.5rem 1.75rem;
+  text-align: center;
+}
+
+.menu-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1.15rem;
+  border-radius: 50%;
+  background-color: rgba(217, 201, 173, 0.45);
+  color: var(--cafe-navbar);
+}
+
+.menu-card-title {
+  margin-bottom: 0.55rem;
+  color: var(--cafe-text);
+  font-family: var(--cafe-font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.menu-card-text {
+  margin-bottom: 1.35rem;
+  color: var(--cafe-text-muted);
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.menu-price {
+  margin: auto 0 0;
+  padding: 0.3rem 1.15rem;
+  border: 1px solid rgba(59, 56, 47, 0.14);
+  border-radius: 999px;
+  background-color: var(--cafe-button);
+  color: var(--cafe-text);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Opening hours
+--------------------------------------------------------------------------- */
+
+.hours-section {
+  background-color: color-mix(in srgb, var(--cafe-accent) 34%, var(--cafe-bg));
+}
+
+.hours-card {
+  max-width: 44rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(217, 201, 173, 0.85);
+  border-radius: var(--cafe-radius);
+  background-color: var(--cafe-card);
+  box-shadow: var(--cafe-shadow);
+}
+
+.hours-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--cafe-text);
+}
+
+.hours-table thead th {
+  padding: 1.05rem 1.5rem;
+  border: none;
+  background-color: var(--cafe-navbar);
+  color: var(--cafe-bg);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.hours-table tbody th,
+.hours-table tbody td {
+  padding: 1rem 1.5rem;
+  border: none;
+  border-bottom: 1px solid var(--cafe-line);
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.hours-table tbody th {
+  color: var(--cafe-text);
+  font-weight: 600;
+}
+
+.hours-table tbody td {
+  color: var(--cafe-text-muted);
+}
+
+.hours-table tbody tr:nth-child(odd) th,
+.hours-table tbody tr:nth-child(odd) td {
+  background-color: rgba(217, 201, 173, 0.24);
+}
+
+.hours-table tbody tr:nth-child(even) th,
+.hours-table tbody tr:nth-child(even) td {
+  background-color: var(--cafe-card);
+}
+
+.hours-table tbody tr:last-child th,
+.hours-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Visit us
+--------------------------------------------------------------------------- */
+
+.visit-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.15rem 1.75rem;
+  border: 1px solid var(--cafe-accent);
+  border-radius: 18px;
+  background-color: var(--cafe-card);
+  box-shadow: var(--cafe-shadow);
+  color: var(--cafe-text);
+  font-weight: 500;
+}
+
+.visit-card svg {
+  flex-shrink: 0;
+  color: var(--cafe-navbar);
+}
+
+@media (max-width: 480px) {
+  .hours-table thead th,
+  .hours-table tbody th,
+  .hours-table tbody td {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .visit-card {
+    flex-direction: column;
+    padding: 1.4rem 1.25rem;
+    text-align: center;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Footer
+--------------------------------------------------------------------------- */
+
+.site-footer {
+  padding: 1.6rem 1rem;
+  background-color: var(--cafe-navbar);
+  color: rgba(245, 241, 232, 0.85);
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion
+--------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .menu-card,
+  .btn-cafe,
+  .site-nav .nav-link {
+    transition: none;
+  }
+
+  .menu-card:hover,
+  .btn-cafe:hover {
+    transform: none;
+  }
+}
